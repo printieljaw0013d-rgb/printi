@@ -1,7 +1,19 @@
 import { Router } from 'express';
-import { healthController } from './health.controller.js';
+import { healthController, liveHealthController } from './health.controller.js';
 
 export const healthRouter = Router();
+
+/**
+ * @openapi
+ * /health/live:
+ *   get:
+ *     summary: Vérifie que le processus API répond, sans interroger la base
+ *     tags: [Health]
+ *     responses:
+ *       200:
+ *         description: Processus disponible
+ */
+healthRouter.get('/live', liveHealthController);
 
 /**
  * @openapi

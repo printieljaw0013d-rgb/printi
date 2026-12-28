@@ -6,6 +6,7 @@ import { env } from '../config/env.js';
 
 export function applySecurity(app: Express) {
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },

@@ -153,7 +153,7 @@ function mapSupabaseProduct(row: Record<string, unknown>): AdminProduct {
 }
 
 const PRODUCT_SELECT =
-  'id, slug, sku, name_fr, name_en, short_description_fr, short_description_en, description_fr, description_en, price_millimes, promo_price_millimes, stock_quantity, low_stock_threshold, is_customizable, is_featured, is_new, is_published, is_archived, categories!inner(slug), product_images(id, storage_path, alt_fr, alt_en, sort_order, is_primary), product_variants(id, sku, price_millimes, stock_quantity, is_active, colors(slug)), customization_fields(field_key, field_type, label_fr, label_en, is_required, max_length, price_delta_millimes, default_value, accepted_file_types, sort_order, customization_options(value, label_fr, label_en, price_delta_millimes, sort_order))';
+  'id, slug, sku, name_fr, name_en, short_description_fr, short_description_en, description_fr, description_en, price_millimes, promo_price_millimes, stock_quantity, low_stock_threshold, is_customizable, is_featured, is_new, is_published, is_archived, categories!products_category_id_fkey!inner(slug), product_images(id, storage_path, alt_fr, alt_en, sort_order, is_primary), product_variants(id, sku, price_millimes, stock_quantity, is_active, colors(slug)), customization_fields(field_key, field_type, label_fr, label_en, is_required, max_length, price_delta_millimes, default_value, accepted_file_types, sort_order, customization_options(value, label_fr, label_en, price_delta_millimes, sort_order))';
 
 async function categoryIdBySlug(slug: string) {
   const client = requireClient();

@@ -48,3 +48,6 @@ backend/uploads/
 
 # Local Netlify folder
 .netlify
+
+# Local tools
+.tools/

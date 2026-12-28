@@ -31,6 +31,16 @@ Réponse `200` :
 
 Même contrat, préfixe versionné.
 
+### `GET /health/live`
+
+Ping léger pour l’hébergeur et le maintien en éveil. Ne interroge pas la base.
+
+Réponse `200` :
+
+```json
+{ "status": "ok" }
+```
+
 ## Catalogue
 
 Tant que Supabase n'est pas configuré, l'API sert le catalogue de démonstration.

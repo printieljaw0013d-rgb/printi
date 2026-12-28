@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: printi-el-jaw-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w shared && npm run build -w backend
+    startCommand: npm run start -w backend
+    healthCheckPath: /health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://printi-el-jaw.netlify.app
+      - key: CORS_ORIGINS
+        value: https://printi-el-jaw.netlify.app,http://localhost:5173
+      - key: NODE_VERSION
+        value: "22"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

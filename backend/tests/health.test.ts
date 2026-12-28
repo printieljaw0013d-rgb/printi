@@ -22,4 +22,11 @@ describe('GET /health', () => {
     expect(response.status).toBe(200);
     expect(response.body.status).toBe('ok');
   });
+
+  it('répond au ping léger /health/live sans interroger la base', async () => {
+    const response = await request(app).get('/health/live');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ status: 'ok' });
+  });
 });
