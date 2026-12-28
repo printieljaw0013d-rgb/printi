@@ -41,16 +41,11 @@ SUPABASE_SERVICE_ROLE_KEY=...
 
 Tant que ces clés sont absentes, l’API locale continue en mode démonstration.
 
-## Site Netlify
+## GitHub et Netlify
 
-- Production : https://printi-el-jaw.netlify.app
-- Admin : https://app.netlify.com/projects/printi-el-jaw
+Le déploiement se fera depuis GitHub, après connexion manuelle du dépôt dans Netlify.
 
-## GitHub
-
-Dépôt prévu : `https://github.com/printi_el_jaw0013d-rgb/printi.git`
-
-Dans Netlify : New site from Git → choisir ce dépôt → le build utilise `netlify.toml`.
+Dans Netlify : New site from Git → choisir le dépôt → le build utilise `netlify.toml`.
 
 ## HTTPS, domaine, sauvegardes
 
