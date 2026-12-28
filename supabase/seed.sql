@@ -97,7 +97,10 @@ INSERT INTO public.site_settings (key, value, is_public) VALUES
   ('timezone', '"Africa/Tunis"'::jsonb, true),
   ('default_locale', '"fr"'::jsonb, true),
   ('supported_locales', '["fr", "en"]'::jsonb, true),
-  ('whatsapp_number', '"+21600000000"'::jsonb, true),
-  ('contact_email', '"contact@printi-el-jaw.tn"'::jsonb, true),
+  ('whatsapp_number', '""'::jsonb, true),
+  ('contact_email', '"printieljaw0013d@gmail.com"'::jsonb, true),
+  ('contactPhone', '""'::jsonb, true),
+  ('whatsapp', '""'::jsonb, true),
+  ('contactEmail', '"printieljaw0013d@gmail.com"'::jsonb, true),
   ('demo_data_enabled', 'false'::jsonb, false)
 ON CONFLICT (key) DO NOTHING;

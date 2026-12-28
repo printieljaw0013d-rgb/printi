@@ -46,9 +46,9 @@ const demoFaqs: SiteFaq[] = [
 
 let demoSettings: SiteSettings = {
   shopName: 'Printi_el_Jaw',
-  contactEmail: 'contact@printi-el-jaw.tn',
-  contactPhone: '+21600000000',
-  whatsapp: '21600000000',
+  contactEmail: 'printieljaw0013d@gmail.com',
+  contactPhone: '',
+  whatsapp: '',
 };
 
 export function listDemoBanners() {

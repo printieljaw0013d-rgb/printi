@@ -1,9 +1,17 @@
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import logo from '@/assets/logo.jpg';
+import { fetchSiteContent } from '@/services/admin-services.service';
+
+const DEFAULT_CONTACT_EMAIL = 'printieljaw0013d@gmail.com';
 
 export function Footer() {
   const { t } = useTranslation();
+  const contentQuery = useQuery({ queryKey: ['site-content'], queryFn: fetchSiteContent, retry: false });
+  const contactEmail = contentQuery.data?.settings.contactEmail?.trim() || DEFAULT_CONTACT_EMAIL;
+  const contactPhone = contentQuery.data?.settings.contactPhone?.trim() ?? '';
+  const whatsapp = contentQuery.data?.settings.whatsapp?.replace(/\D/g, '') ?? '';
 
   return (
     <footer className="bg-navy-dark mt-16 text-white">
@@ -33,14 +41,16 @@ export function Footer() {
             <Link to="/panier">{t('nav.cart')}</Link>
             <Link to="/favoris">{t('favorites.title')}</Link>
             <Link to="/compte">{t('nav.account')}</Link>
-            <a href="https://wa.me/21600000000">{t('footer.whatsapp')}</a>
+            {whatsapp ? <a href={`https://wa.me/${whatsapp}`}>{t('footer.whatsapp')}</a> : null}
           </div>
         </div>
         <div>
           <p className="mb-3 font-semibold">{t('footer.contact')}</p>
           <p className="text-sm text-white/70">{t('nav.delivery')}</p>
-          <p className="mt-2 text-sm text-white/70">+216 00 000 000</p>
-          <p className="text-sm text-white/70">contact@printi-el-jaw.tn</p>
+          {contactPhone ? <p className="mt-2 text-sm text-white/70">{contactPhone}</p> : null}
+          <a className="mt-2 block text-sm text-white/70" href={`mailto:${contactEmail}`}>
+            {contactEmail}
+          </a>
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">

@@ -45,8 +45,8 @@ export const adminFaqSchema = z.object({
 export const adminSettingsSchema = z.object({
   shopName: z.string().trim().min(2).max(80),
   contactEmail: z.string().trim().email(),
-  contactPhone: z.string().trim().min(8).max(20),
-  whatsapp: z.string().trim().min(8).max(20),
+  contactPhone: z.string().trim().max(20),
+  whatsapp: z.string().trim().max(20),
 });
 
 export const adminUserRolesSchema = z.object({

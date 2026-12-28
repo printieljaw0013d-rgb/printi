@@ -612,10 +612,10 @@ export async function getAdminSettings(): Promise<SiteSettings> {
   const { data } = await client.from('site_settings').select('key, value');
   const map = new Map((data ?? []).map((row) => [row.key, row.value]));
   return {
-    shopName: String(map.get('shopName') ?? 'Printi_el_Jaw'),
-    contactEmail: String(map.get('contactEmail') ?? 'contact@printi-el-jaw.tn'),
-    contactPhone: String(map.get('contactPhone') ?? '+21600000000'),
-    whatsapp: String(map.get('whatsapp') ?? '21600000000'),
+    shopName: String(map.get('shopName') ?? map.get('store_name') ?? 'Printi_el_Jaw'),
+    contactEmail: String(map.get('contactEmail') ?? map.get('contact_email') ?? 'printieljaw0013d@gmail.com'),
+    contactPhone: String(map.get('contactPhone') ?? ''),
+    whatsapp: String(map.get('whatsapp') ?? ''),
   };
 }
 
