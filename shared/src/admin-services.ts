@@ -8,6 +8,7 @@ export interface AdminQuoteListItem {
   reference: string;
   customerName: string;
   projectName: string;
+  description: string;
   status: QuoteStatus;
   createdAt: string;
 }

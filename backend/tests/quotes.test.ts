@@ -15,15 +15,16 @@ describe('Devis sur mesure', () => {
       .field('phone', '20123456')
       .field('email', 'amira@printi.tn')
       .field('governorateCode', 'tunis')
-      .field('projectName', 'Support logo')
+      .field('city', 'Tunis')
+      .field('address', '12 rue de Marseille')
       .field('description', 'Support mural avec le logo du commerce.')
-      .field('quantity', '2')
       .attach('files', png, 'logo.png');
 
     expect(response.status).toBe(201);
     expect(response.body.data.reference).toMatch(/^DV-2026-/);
     expect(response.body.data.status).toBe('new');
     expect(response.body.data.files).toHaveLength(1);
+    expect(response.body.data.offer.priceMillimes).toBe(25000);
   });
 
   it('refuse un fichier dont le contenu ne correspond pas', async () => {
@@ -34,9 +35,9 @@ describe('Devis sur mesure', () => {
       .field('phone', '20123456')
       .field('email', 'amira@printi.tn')
       .field('governorateCode', 'tunis')
-      .field('projectName', 'Support logo')
+      .field('city', 'Tunis')
+      .field('address', '12 rue de Marseille')
       .field('description', 'Support mural avec le logo du commerce.')
-      .field('quantity', '1')
       .attach('files', Buffer.from('not-a-png'), 'logo.png');
 
     expect(response.status).toBe(400);
@@ -58,5 +59,23 @@ describe('Devis sur mesure', () => {
       .set('Authorization', `Bearer ${token}`);
     expect(accepted.status).toBe(200);
     expect(accepted.body.data.status).toBe('accepted');
+  });
+
+  it('permet de suivre une demande après envoi', async () => {
+    const created = await request(app)
+      .post('/api/v1/quotes')
+      .field('firstName', 'Amira')
+      .field('lastName', 'Ben Salah')
+      .field('phone', '20123456')
+      .field('email', 'amira@printi.tn')
+      .field('governorateCode', 'tunis')
+      .field('city', 'Tunis')
+      .field('address', '12 rue de Marseille')
+      .field('description', 'Je veux le même objet que sur la photo.')
+      .attach('files', png, 'reference.png');
+
+    const tracked = await request(app).get(`/api/v1/quotes/${created.body.data.reference}`);
+    expect(tracked.status).toBe(200);
+    expect(tracked.body.data.description).toBe('Je veux le même objet que sur la photo.');
   });
 });

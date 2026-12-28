@@ -47,6 +47,7 @@ export const adminSettingsSchema = z.object({
   contactEmail: z.string().trim().email(),
   contactPhone: z.string().trim().max(20),
   whatsapp: z.string().trim().max(20),
+  customPrintPriceMillimes: z.coerce.number().int().min(0),
 });
 
 export const adminUserRolesSchema = z.object({

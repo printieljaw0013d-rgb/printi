@@ -124,7 +124,7 @@
       },
       "3": {
         "q": "Comment commander une impression sur mesure ?",
-        "a": "Décrivez votre projet depuis la page Sur mesure. Nous revenons vers vous avec un devis."
+        "a": "Indiquez vos informations, une note et une photo de référence. Le prix est fixe."
       }
     }
   },
@@ -260,7 +260,12 @@
   },
   "custom": {
     "title": "Impression sur mesure",
-    "subtitle": "Décrivez votre projet. Nous vous enverrons un devis.",
+    "subtitle": "Indiquez vos informations, une note et une photo de référence. Le prix est fixe.",
+    "note": "Note",
+    "photo": "Photo de référence",
+    "photoHint": "PNG, JPG ou WEBP. Une seule photo.",
+    "price": "Prix sur mesure",
+    "priceHint": "Ce prix est fixé par Printi_el_Jaw.",
     "step": "Étape",
     "steps": {
       "identity": "Informations personnelles",
@@ -282,8 +287,8 @@
     "back": "Retour",
     "next": "Continuer",
     "send": "Envoyer la demande",
-    "invalid": "Vérifiez les informations de cette étape.",
-    "success": "Demande de devis envoyée.",
+    "invalid": "Vérifiez vos informations, la note et la photo de référence.",
+    "success": "Demande sur mesure envoyée.",
     "error": "Impossible d'envoyer la demande.",
     "received": "Demande reçue",
     "reference": "Référence",
@@ -327,7 +332,7 @@
       "customizations": "Personnalisations",
       "stocks": "Stocks",
       "customers": "Clients",
-      "quotes": "Demandes de devis",
+      "quotes": "Demandes sur mesure",
       "nfc": "NFC",
       "promotions": "Coupons",
       "reviews": "Avis clients",
@@ -346,7 +351,7 @@
       "customers": "Clients",
       "average": "Panier moyen",
       "outOfStock": "Produits en rupture",
-      "quotes": "Demandes de devis"
+      "quotes": "Demandes sur mesure"
     },
     "range": {
       "today": "Aujourd'hui",
@@ -479,6 +484,9 @@
     },
     "services": {
       "project": "Projet",
+      "quotesHint": "Les demandes envoyées depuis la page Sur mesure.",
+      "noQuotes": "Aucune demande sur mesure pour le moment.",
+      "note": "Note",
       "sendQuote": "Envoyer le devis",
       "quotePdf": "PDF du devis",
       "convert": "Convertir en commande",
@@ -519,6 +527,14 @@
         "published": "Publié",
         "rejected": "Refusé"
       }
+    },
+    "settings": {
+      "shopName": "Nom de la boutique",
+      "contactEmail": "E-mail",
+      "contactPhone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "customPrintPrice": "Prix sur mesure (DT)",
+      "customPrintPriceHint": "Ce prix s'affiche sur la page Sur mesure."
     }
   },
   "placeholder": {

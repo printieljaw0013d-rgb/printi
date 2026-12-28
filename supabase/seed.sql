@@ -102,5 +102,6 @@ INSERT INTO public.site_settings (key, value, is_public) VALUES
   ('contactPhone', '""'::jsonb, true),
   ('whatsapp', '""'::jsonb, true),
   ('contactEmail', '"printieljaw0013d@gmail.com"'::jsonb, true),
+  ('customPrintPriceMillimes', '25000'::jsonb, true),
   ('demo_data_enabled', 'false'::jsonb, false)
 ON CONFLICT (key) DO NOTHING;

@@ -28,6 +28,8 @@ export interface QuoteRequestDetail {
   phone: string;
   email: string;
   governorateCode: string;
+  city: string | null;
+  address: string | null;
   projectName: string;
   description: string;
   dimensions: string | null;
@@ -47,12 +49,14 @@ export interface CreateQuoteRequest {
   phone: string;
   email: string;
   governorateCode: string;
-  projectName: string;
+  city?: string | undefined;
+  address?: string | undefined;
+  projectName?: string | undefined;
   description: string;
   dimensions?: string | undefined;
   materialSlug?: string | undefined;
   colorSlug?: string | undefined;
-  quantity: number;
+  quantity?: number | undefined;
   budgetMillimes?: number | undefined;
   desiredDate?: string | undefined;
 }

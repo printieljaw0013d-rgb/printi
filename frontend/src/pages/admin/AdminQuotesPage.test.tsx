@@ -12,6 +12,7 @@ vi.mock('@/services/admin-services.service', () => ({
       reference: 'DV-2026-DEMO',
       customerName: 'Amira Ben Salah',
       projectName: 'Support mural logo',
+      description: 'Support mural logo',
       status: 'quote_sent',
       createdAt: '2026-12-21T09:00:00.000Z',
     },
@@ -35,7 +36,7 @@ describe('AdminQuotesPage', () => {
       </QueryClientProvider>,
     );
 
-    expect(await screen.findByText('DV-2026-DEMO')).toBeInTheDocument();
+    expect(await screen.findByText('Amira Ben Salah')).toBeInTheDocument();
     expect(screen.getByText('Support mural logo')).toBeInTheDocument();
   });
 });

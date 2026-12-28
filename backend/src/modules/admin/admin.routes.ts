@@ -300,7 +300,7 @@ adminRouter.get('/admin/quotes/:reference/pdf', requireAuth, requireStaff, async
 });
 
 adminRouter.get('/admin/quotes/:reference/files/:fileId', requireAuth, requireStaff, async (req: Request, res: Response) => {
-  const file = getAdminQuoteFile(String(req.params.reference), String(req.params.fileId));
+  const file = await getAdminQuoteFile(String(req.params.reference), String(req.params.fileId));
   res.setHeader('Content-Type', file.mimeType);
   res.setHeader('Content-Disposition', `attachment; filename="${file.name}"`);
   res.status(200).send(file.buffer);

@@ -36,6 +36,11 @@ export async function convertAdminQuote(reference: string) {
   return response.data.data;
 }
 
+export async function fetchAdminQuoteFile(reference: string, fileId: string) {
+  const response = await api.get<Blob>(`/api/v1/admin/quotes/${reference}/files/${fileId}`, { responseType: 'blob' });
+  return URL.createObjectURL(response.data);
+}
+
 export async function downloadAdminQuotePdf(reference: string) {
   const response = await api.get<Blob>(`/api/v1/admin/quotes/${reference}/pdf`, { responseType: 'blob' });
   const url = URL.createObjectURL(response.data);

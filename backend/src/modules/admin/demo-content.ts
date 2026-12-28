@@ -49,6 +49,7 @@ let demoSettings: SiteSettings = {
   contactEmail: 'printieljaw0013d@gmail.com',
   contactPhone: '',
   whatsapp: '',
+  customPrintPriceMillimes: 25000,
 };
 
 export function listDemoBanners() {

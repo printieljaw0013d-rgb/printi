@@ -77,6 +77,7 @@ describe('Administration des services et du contenu', () => {
         contactEmail: 'contact@printi-el-jaw.tn',
         contactPhone: '+21622111222',
         whatsapp: '21622111222',
+        customPrintPriceMillimes: 25000,
       });
     expect(settings.body.data.contactPhone).toBe('+21622111222');
 

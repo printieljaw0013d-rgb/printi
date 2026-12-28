@@ -31,8 +31,11 @@ export function QuoteTrackingPage() {
       </p>
       <p className="mt-2 text-sm">{t(`custom.status.${quote.status}`)}</p>
       <div className="border-border mt-6 space-y-2 rounded-[12px] border p-5">
-        <p className="text-navy font-medium">{quote.projectName}</p>
+        <p className="text-navy font-medium">
+          {quote.firstName} {quote.lastName}
+        </p>
         <p className="text-muted text-sm">{quote.description}</p>
+        {quote.files[0] ? <p className="text-sm">{quote.files[0].originalName}</p> : null}
         {quote.offer?.priceMillimes != null ? <Price millimes={quote.offer.priceMillimes} /> : null}
         {quote.offer?.adminComment ? <p className="text-sm">{quote.offer.adminComment}</p> : null}
       </div>

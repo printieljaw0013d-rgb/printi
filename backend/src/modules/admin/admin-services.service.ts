@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type {
   AdminNfcLink,
   AdminQuoteListItem,
@@ -80,6 +80,7 @@ export async function listAdminQuotes(): Promise<AdminQuoteListItem[]> {
       reference: quote.reference,
       customerName: `${quote.firstName} ${quote.lastName}`,
       projectName: quote.projectName,
+      description: quote.description,
       status: quote.status,
       createdAt: quote.createdAt,
     }));
@@ -88,7 +89,7 @@ export async function listAdminQuotes(): Promise<AdminQuoteListItem[]> {
   const client = requireService();
   const { data, error } = await client
     .from('quote_requests')
-    .select('id, first_name, last_name, project_name, status, created_at')
+    .select('id, first_name, last_name, project_name, description, status, created_at')
     .order('created_at', { ascending: false });
   if (error) {
     throw new AppError(500, 'QUOTES_FAILED', 'Impossible de charger les devis.');
@@ -97,6 +98,7 @@ export async function listAdminQuotes(): Promise<AdminQuoteListItem[]> {
     reference: row.id,
     customerName: `${row.first_name} ${row.last_name}`,
     projectName: row.project_name,
+    description: row.description,
     status: row.status as QuoteStatus,
     createdAt: row.created_at,
   }));
@@ -129,6 +131,8 @@ export async function getAdminQuote(reference: string): Promise<QuoteRequestDeta
     phone: data.phone,
     email: data.email,
     governorateCode: data.governorate_code,
+    city: data.city ?? null,
+    address: data.address ?? null,
     projectName: data.project_name,
     description: data.description,
     dimensions: data.dimensions,
@@ -240,8 +244,8 @@ export async function convertAdminQuote(reference: string) {
       customer_phone: quote.phone,
       customer_email: quote.email,
       shipping_governorate_code: quote.governorateCode,
-      shipping_city: 'À confirmer',
-      shipping_address: 'Adresse à confirmer après devis',
+      shipping_city: quote.city || 'À confirmer',
+      shipping_address: quote.address || 'Adresse à confirmer après devis',
       subtotal_millimes: subtotal,
       shipping_millimes: shipping,
       total_millimes: subtotal + shipping,
@@ -278,13 +282,38 @@ export async function buildAdminQuotePdf(reference: string) {
   ]);
 }
 
-export function getAdminQuoteFile(reference: string, fileId: string) {
-  const quote = getDemoQuoteRecord(reference);
-  const file = quote?.storedFiles.find((item) => item.id === fileId);
-  if (!file) {
+export async function getAdminQuoteFile(reference: string, fileId: string) {
+  if (!isSupabaseConfigured()) {
+    const quote = getDemoQuoteRecord(reference);
+    const file = quote?.storedFiles.find((item) => item.id === fileId);
+    if (!file) {
+      throw new AppError(404, 'FILE_NOT_FOUND', 'Fichier introuvable.');
+    }
+    return { buffer: readFileSync(file.storagePath), mimeType: file.mimeType, name: file.originalName };
+  }
+
+  const client = requireService();
+  const { data, error } = await client
+    .from('quote_files')
+    .select('storage_path, original_name, mime_type')
+    .eq('id', fileId)
+    .eq('quote_request_id', reference)
+    .maybeSingle();
+  if (error || !data) {
     throw new AppError(404, 'FILE_NOT_FOUND', 'Fichier introuvable.');
   }
-  return { buffer: readFileSync(file.storagePath), mimeType: file.mimeType, name: file.originalName };
+  if (existsSync(data.storage_path)) {
+    return { buffer: readFileSync(data.storage_path), mimeType: data.mime_type, name: data.original_name };
+  }
+  const downloaded = await client.storage.from('quote-files').download(data.storage_path);
+  if (downloaded.error || !downloaded.data) {
+    throw new AppError(404, 'FILE_NOT_FOUND', 'Fichier introuvable.');
+  }
+  return {
+    buffer: Buffer.from(await downloaded.data.arrayBuffer()),
+    mimeType: data.mime_type,
+    name: data.original_name,
+  };
 }
 
 export async function listAdminNfcJobs() {
@@ -616,6 +645,7 @@ export async function getAdminSettings(): Promise<SiteSettings> {
     contactEmail: String(map.get('contactEmail') ?? map.get('contact_email') ?? 'printieljaw0013d@gmail.com'),
     contactPhone: String(map.get('contactPhone') ?? ''),
     whatsapp: String(map.get('whatsapp') ?? ''),
+    customPrintPriceMillimes: Number(map.get('customPrintPriceMillimes') ?? 25000),
   };
 }
 

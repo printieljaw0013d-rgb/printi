@@ -45,6 +45,7 @@ export interface SiteSettings {
   contactEmail: string;
   contactPhone: string;
   whatsapp: string;
+  customPrintPriceMillimes: number;
 }
 
 export interface PublicSiteContent {

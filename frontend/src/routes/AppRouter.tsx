@@ -35,6 +35,8 @@ import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
 import { AdminProductFormPage } from '@/pages/admin/AdminProductFormPage';
 import { AdminProductsPage } from '@/pages/admin/AdminProductsPage';
 import { AdminPromotionsPage } from '@/pages/admin/AdminPromotionsPage';
+import { AdminQuoteDetailPage } from '@/pages/admin/AdminQuoteDetailPage';
+import { AdminQuotesPage } from '@/pages/admin/AdminQuotesPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminShippingPage } from '@/pages/admin/AdminShippingPage';
 import { AdminUsersPage } from '@/pages/admin/AdminUsersPage';
@@ -101,8 +103,8 @@ export function AppRouter() {
           <Route path="stocks" element={<Navigate to="/admin/produits" replace />} />
           <Route path="clients" element={<Navigate to="/admin/produits" replace />} />
           <Route path="clients/:id" element={<Navigate to="/admin/produits" replace />} />
-          <Route path="devis" element={<Navigate to="/admin/produits" replace />} />
-          <Route path="devis/:reference" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="devis" element={<AdminQuotesPage />} />
+          <Route path="devis/:reference" element={<AdminQuoteDetailPage />} />
           <Route path="nfc" element={<Navigate to="/admin/produits" replace />} />
           <Route path="promotions" element={<AdminPromotionsPage />} />
           <Route path="avis" element={<Navigate to="/admin/produits" replace />} />

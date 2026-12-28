@@ -124,7 +124,7 @@
       },
       "3": {
         "q": "How do I order a custom print?",
-        "a": "Describe your project on the Custom page. We will get back to you with a quote."
+        "a": "Enter your details, a note and a reference photo. The price is fixed."
       }
     }
   },
@@ -260,7 +260,12 @@
   },
   "custom": {
     "title": "Custom 3D printing",
-    "subtitle": "Describe your project. We will send you a quote.",
+    "subtitle": "Enter your details, a note and a reference photo. The price is fixed.",
+    "note": "Note",
+    "photo": "Reference photo",
+    "photoHint": "PNG, JPG or WEBP. One photo only.",
+    "price": "Custom price",
+    "priceHint": "This price is set by Printi_el_Jaw.",
     "step": "Step",
     "steps": {
       "identity": "Personal details",
@@ -282,8 +287,8 @@
     "back": "Back",
     "next": "Continue",
     "send": "Send request",
-    "invalid": "Please check the information on this step.",
-    "success": "Quote request sent.",
+    "invalid": "Please check your details, the note and the reference photo.",
+    "success": "Custom request sent.",
     "error": "Unable to send the request.",
     "received": "Request received",
     "reference": "Reference",
@@ -327,7 +332,7 @@
       "customizations": "Customizations",
       "stocks": "Stock",
       "customers": "Customers",
-      "quotes": "Quote requests",
+      "quotes": "Custom requests",
       "nfc": "NFC",
       "promotions": "Coupons",
       "reviews": "Customer reviews",
@@ -346,7 +351,7 @@
       "customers": "Customers",
       "average": "Average cart",
       "outOfStock": "Out of stock",
-      "quotes": "Quote requests"
+      "quotes": "Custom requests"
     },
     "range": {
       "today": "Today",
@@ -479,6 +484,9 @@
     },
     "services": {
       "project": "Project",
+      "quotesHint": "Requests sent from the Custom page.",
+      "noQuotes": "No custom requests yet.",
+      "note": "Note",
       "sendQuote": "Send quote",
       "quotePdf": "Quote PDF",
       "convert": "Convert to order",
@@ -519,6 +527,14 @@
         "published": "Published",
         "rejected": "Rejected"
       }
+    },
+    "settings": {
+      "shopName": "Shop name",
+      "contactEmail": "Email",
+      "contactPhone": "Phone",
+      "whatsapp": "WhatsApp",
+      "customPrintPrice": "Custom price (DT)",
+      "customPrintPriceHint": "This price is shown on the Custom page."
     }
   },
   "placeholder": {
