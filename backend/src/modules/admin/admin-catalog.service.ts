@@ -329,7 +329,9 @@ export async function listAdminProducts(query: { q?: string | undefined; page?: 
       return (
         product.nameFr.toLowerCase().includes(search) ||
         product.nameEn.toLowerCase().includes(search) ||
-        product.sku.toLowerCase().includes(search)
+        product.sku.toLowerCase().includes(search) ||
+        product.slug.toLowerCase().includes(search) ||
+        product.categorySlug.toLowerCase().includes(search)
       );
     });
   const page = query.page ?? 1;

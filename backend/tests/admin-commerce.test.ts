@@ -78,6 +78,9 @@ describe('Administration commerciale', () => {
       .send({ code: 'TESTADMIN', discountType: 'percent', discountValue: 5, minAmountMillimes: 0, isActive: true });
     expect(coupon.status).toBe(201);
 
+    const deleted = await request(app).delete(`/api/v1/admin/promotions/${coupon.body.data.id}`).set(auth);
+    expect(deleted.status).toBe(204);
+
     const shipping = await request(app)
       .patch('/api/v1/admin/shipping/tunis')
       .set(auth)

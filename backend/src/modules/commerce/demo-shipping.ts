@@ -61,6 +61,15 @@ export function createDemoCoupon(input: Omit<DemoCouponRecord, 'id'>) {
   return coupon;
 }
 
+export function deleteDemoCoupon(id: string) {
+  const index = demoCoupons.findIndex((item) => item.id === id);
+  if (index < 0) {
+    return false;
+  }
+  demoCoupons.splice(index, 1);
+  return true;
+}
+
 export function updateDemoCoupon(id: string, input: Partial<Omit<DemoCouponRecord, 'id'>>) {
   const coupon = demoCoupons.find((item) => item.id === id);
   if (!coupon) {

@@ -40,6 +40,7 @@ import {
 import {
   buildAdminOrderPdf,
   createAdminCoupon,
+  deleteAdminCoupon,
   exportAdminCustomersCsv,
   getAdminCustomer,
   getAdminOrder,
@@ -256,6 +257,11 @@ adminRouter.post('/admin/promotions', requireAuth, requireStaff, async (req: Req
 
 adminRouter.patch('/admin/promotions/:id', requireAuth, requireStaff, async (req: Request, res: Response) => {
   res.status(200).json({ data: await updateAdminCoupon(String(req.params.id), parseBody(adminCouponSchema, req.body)) });
+});
+
+adminRouter.delete('/admin/promotions/:id', requireAuth, requireStaff, async (req: Request, res: Response) => {
+  await deleteAdminCoupon(String(req.params.id));
+  res.status(204).send();
 });
 
 adminRouter.get('/admin/shipping', requireAuth, requireStaff, async (_req: Request, res: Response) => {

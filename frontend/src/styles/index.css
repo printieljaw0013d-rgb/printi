@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Libre Baskerville', ui-serif, Georgia, serif;
   --color-navy: #031d35;
   --color-navy-dark: #00182d;
   --color-orange: #ff7900;

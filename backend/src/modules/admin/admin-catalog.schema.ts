@@ -74,5 +74,5 @@ export const adminStockSchema = z.object({
 export const adminListQuerySchema = z.object({
   q: z.string().trim().max(80).optional(),
   page: z.coerce.number().int().min(1).optional(),
-  limit: z.coerce.number().int().min(1).max(48).optional(),
+  limit: z.coerce.number().int().min(1).max(100).optional(),
 });

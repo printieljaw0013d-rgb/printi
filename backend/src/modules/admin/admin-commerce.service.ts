@@ -21,6 +21,7 @@ import {
 } from '../commerce/commerce.service.js';
 import {
   createDemoCoupon,
+  deleteDemoCoupon,
   demoShippingZones,
   listDemoCoupons,
   updateDemoCoupon,
@@ -32,6 +33,7 @@ function toListItem(order: DemoOrderRecord): AdminOrderListItem {
   return {
     reference: order.reference,
     customerName: `${order.customer.firstName} ${order.customer.lastName}`,
+    email: order.customer.email ?? '',
     phone: order.customer.phone,
     governorateCode: order.customer.governorateCode,
     totalMillimes: order.totalMillimes,
@@ -173,6 +175,7 @@ export async function listAdminOrders(query: {
     : (await loadSupabaseOrders()).map((row) => ({
         reference: row.reference,
         customerName: `${row.customer_first_name} ${row.customer_last_name}`,
+        email: row.customer_email ?? '',
         phone: row.customer_phone,
         governorateCode: row.shipping_governorate_code,
         totalMillimes: row.total_millimes,
@@ -181,14 +184,18 @@ export async function listAdminOrders(query: {
         createdAt: row.created_at,
       }));
 
-  const filtered = source.filter((order) => {
-    if (query.status && order.status !== query.status) return false;
+  const searched = source.filter((order) => {
     if (query.paymentStatus && order.paymentStatus !== query.paymentStatus) return false;
     if (!needle) return true;
-    return `${order.reference} ${order.customerName} ${order.phone}`.toLowerCase().includes(needle);
+    return `${order.reference} ${order.customerName} ${order.email} ${order.phone}`.toLowerCase().includes(needle);
   });
+  const statusCounts = searched.reduce<Record<string, number>>((counts, order) => {
+    counts[order.status] = (counts[order.status] ?? 0) + 1;
+    return counts;
+  }, {});
+  const filtered = query.status ? searched.filter((order) => order.status === query.status) : searched;
 
-  return paginate(filtered, page, limit);
+  return { ...paginate(filtered, page, limit), statusCounts };
 }
 
 export async function getAdminOrder(reference: string): Promise<AdminOrderDetail> {
@@ -401,6 +408,7 @@ function toListItemFromDetail(order: AdminOrderDetail): AdminOrderListItem {
   return {
     reference: order.reference,
     customerName: `${order.customer.firstName} ${order.customer.lastName}`,
+    email: order.customer.email ?? '',
     phone: order.customer.phone,
     governorateCode: order.customer.governorateCode,
     totalMillimes: order.totalMillimes,
@@ -528,6 +536,23 @@ export async function updateAdminCoupon(id: string, input: AdminCouponInput): Pr
     minAmountMillimes: data.min_amount_millimes,
     isActive: data.is_active,
   };
+}
+
+export async function deleteAdminCoupon(id: string): Promise<void> {
+  if (!isSupabaseConfigured()) {
+    if (!deleteDemoCoupon(id)) {
+      throw new AppError(404, 'COUPON_NOT_FOUND', 'Code introuvable.');
+    }
+    return;
+  }
+  const client = createServiceClient();
+  if (!client) {
+    throw new AppError(503, 'COUPON_UNAVAILABLE', 'Les promotions sont indisponibles.');
+  }
+  const { data, error } = await client.from('coupons').delete().eq('id', id).select('id').maybeSingle();
+  if (error || !data) {
+    throw new AppError(404, 'COUPON_NOT_FOUND', 'Code introuvable.');
+  }
 }
 
 export async function listAdminShippingZones(): Promise<ShippingZone[]> {

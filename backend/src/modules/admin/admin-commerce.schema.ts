@@ -6,7 +6,7 @@ export const adminOrderListQuerySchema = z.object({
   status: z.enum(ORDER_STATUSES).optional(),
   paymentStatus: z.enum(['unpaid', 'paid', 'refunded']).optional(),
   page: z.coerce.number().int().min(1).optional(),
-  limit: z.coerce.number().int().min(1).max(48).optional(),
+  limit: z.coerce.number().int().min(1).max(100).optional(),
 });
 
 export const adminOrderStatusSchema = z.object({

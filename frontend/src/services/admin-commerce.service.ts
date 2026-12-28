@@ -14,6 +14,7 @@ export async function fetchAdminOrders(params: {
   status?: string;
   paymentStatus?: string;
   page?: number;
+  limit?: number;
 }) {
   const response = await api.get<{ data: AdminOrderList }>('/api/v1/admin/orders', { params });
   return response.data.data;
@@ -92,6 +93,10 @@ export async function createAdminPromotion(payload: AdminCouponInput) {
 export async function updateAdminPromotion(id: string, payload: AdminCouponInput) {
   const response = await api.patch<{ data: AdminCoupon }>(`/api/v1/admin/promotions/${id}`, payload);
   return response.data.data;
+}
+
+export async function deleteAdminPromotion(id: string) {
+  await api.delete(`/api/v1/admin/promotions/${id}`);
 }
 
 export async function fetchAdminShipping() {

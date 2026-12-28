@@ -46,7 +46,7 @@ export function LoginPage() {
             }
             replaceFavorites(await mergeAccountFavorites(favoriteIds));
             notify.success(t('auth.loginSuccess'));
-            navigate(params.get('next') || (isStaffRole(session.user.roles) ? '/admin/dashboard' : '/compte'));
+            navigate(params.get('next') || (isStaffRole(session.user.roles) ? '/admin/produits' : '/compte'));
           } catch {
             setError(t('auth.loginError'));
           }

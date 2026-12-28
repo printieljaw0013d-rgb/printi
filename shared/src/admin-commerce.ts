@@ -26,6 +26,7 @@ export interface AdminOrderHistoryItem {
 export interface AdminOrderListItem {
   reference: string;
   customerName: string;
+  email: string;
   phone: string;
   governorateCode: string;
   totalMillimes: number;
@@ -40,6 +41,7 @@ export interface AdminOrderList {
   limit: number;
   total: number;
   totalPages: number;
+  statusCounts: Record<string, number>;
 }
 
 export interface AdminOrderItem {

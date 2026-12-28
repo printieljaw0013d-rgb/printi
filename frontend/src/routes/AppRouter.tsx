@@ -29,24 +29,14 @@ import { ProductPage } from '@/pages/public/ProductPage';
 import { QuoteTrackingPage } from '@/pages/public/QuoteTrackingPage';
 import { ShopPage } from '@/pages/public/ShopPage';
 import { AdminCategoriesPage } from '@/pages/admin/AdminCategoriesPage';
-import { AdminCustomerDetailPage } from '@/pages/admin/AdminCustomerDetailPage';
-import { AdminCustomersPage } from '@/pages/admin/AdminCustomersPage';
-import { AdminContentPage } from '@/pages/admin/AdminContentPage';
 import { AdminCustomizationsPage } from '@/pages/admin/AdminCustomizationsPage';
-import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
-import { AdminNfcPage } from '@/pages/admin/AdminNfcPage';
 import { AdminOrderDetailPage } from '@/pages/admin/AdminOrderDetailPage';
 import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage';
 import { AdminProductFormPage } from '@/pages/admin/AdminProductFormPage';
 import { AdminProductsPage } from '@/pages/admin/AdminProductsPage';
 import { AdminPromotionsPage } from '@/pages/admin/AdminPromotionsPage';
-import { AdminQuoteDetailPage } from '@/pages/admin/AdminQuoteDetailPage';
-import { AdminQuotesPage } from '@/pages/admin/AdminQuotesPage';
-import { AdminReviewsPage } from '@/pages/admin/AdminReviewsPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminShippingPage } from '@/pages/admin/AdminShippingPage';
-import { AdminStatsPage } from '@/pages/admin/AdminStatsPage';
-import { AdminStocksPage } from '@/pages/admin/AdminStocksPage';
 import { AdminUsersPage } from '@/pages/admin/AdminUsersPage';
 import { NfcRedirectPage } from '@/pages/public/NfcRedirectPage';
 
@@ -99,8 +89,8 @@ export function AppRouter() {
             </RequireStaff>
           }
         >
-          <Route index element={<Navigate to="/admin/dashboard" replace />} />
-          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route index element={<Navigate to="/admin/produits" replace />} />
+          <Route path="dashboard" element={<Navigate to="/admin/produits" replace />} />
           <Route path="commandes" element={<AdminOrdersPage />} />
           <Route path="commandes/:reference" element={<AdminOrderDetailPage />} />
           <Route path="produits" element={<AdminProductsPage />} />
@@ -108,17 +98,17 @@ export function AppRouter() {
           <Route path="produits/:id" element={<AdminProductFormPage />} />
           <Route path="categories" element={<AdminCategoriesPage />} />
           <Route path="personnalisations" element={<AdminCustomizationsPage />} />
-          <Route path="stocks" element={<AdminStocksPage />} />
-          <Route path="clients" element={<AdminCustomersPage />} />
-          <Route path="clients/:id" element={<AdminCustomerDetailPage />} />
-          <Route path="devis" element={<AdminQuotesPage />} />
-          <Route path="devis/:reference" element={<AdminQuoteDetailPage />} />
-          <Route path="nfc" element={<AdminNfcPage />} />
+          <Route path="stocks" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="clients" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="clients/:id" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="devis" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="devis/:reference" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="nfc" element={<Navigate to="/admin/produits" replace />} />
           <Route path="promotions" element={<AdminPromotionsPage />} />
-          <Route path="avis" element={<AdminReviewsPage />} />
+          <Route path="avis" element={<Navigate to="/admin/produits" replace />} />
           <Route path="livraison" element={<AdminShippingPage />} />
-          <Route path="contenu" element={<AdminContentPage />} />
-          <Route path="statistiques" element={<AdminStatsPage />} />
+          <Route path="contenu" element={<Navigate to="/admin/produits" replace />} />
+          <Route path="statistiques" element={<Navigate to="/admin/produits" replace />} />
           <Route path="utilisateurs" element={<AdminUsersPage />} />
           <Route path="parametres" element={<AdminSettingsPage />} />
         </Route>
