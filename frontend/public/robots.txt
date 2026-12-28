@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /compte
+Disallow: /checkout
+Sitemap: https://printi-el-jaw.netlify.app/sitemap.xml
