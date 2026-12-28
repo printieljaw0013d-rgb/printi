@@ -6,7 +6,7 @@ Netlify publie le **frontend** Vite (`frontend/dist`). Le fichier `netlify.toml`
 
 Le **backend Express** ne tourne pas comme site statique Netlify. Il doit être hébergé sur un serveur Node (Render, Railway, Fly.io, VPS) avec un disque persistant pour les fichiers importés.
 
-Sur Render, le plan gratuit met le service en veille après 15 minutes sans trafic. Un ping externe toutes les 10 minutes sur `/health/live` le maintient éveillé. Un seul service gratuit maintenu 24 h/24 tient dans les 750 heures mensuelles.
+Sur Render, le plan gratuit met le service en veille après 15 minutes sans trafic. Un ping externe toutes les 10 minutes sur `/health` le maintient éveillé. Cette route interroge aussi Supabase (`site_settings`), ce qui compte comme activité base et évite la pause automatique des projets Free après environ 7 jours d’inactivité. Un seul service Render gratuit maintenu 24 h/24 tient dans les 750 heures mensuelles.
 
 ## Variables Netlify
 

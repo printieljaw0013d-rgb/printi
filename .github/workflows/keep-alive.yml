@@ -1,4 +1,4 @@
-name: Keep Render API awake
+name: Keep Render API and Supabase awake
 
 on:
   schedule:
@@ -9,5 +9,5 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render health endpoint
-        run: curl -fsS --max-time 90 https://printi-el-jaw-api.onrender.com/health/live
+      - name: Ping Render health endpoint and query Supabase
+        run: curl -fsS --max-time 90 https://printi-el-jaw-api.onrender.com/health
