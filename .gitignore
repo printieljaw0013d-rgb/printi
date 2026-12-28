@@ -45,3 +45,6 @@ supabase/.branches/
 *.local
 .cache/
 backend/uploads/
+
+# Local Netlify folder
+.netlify
