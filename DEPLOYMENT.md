@@ -41,6 +41,11 @@ SUPABASE_SERVICE_ROLE_KEY=...
 
 Tant que ces clés sont absentes, l’API locale continue en mode démonstration.
 
+## Site Netlify
+
+- Production : https://printi-el-jaw.netlify.app
+- Admin : https://app.netlify.com/projects/printi-el-jaw
+
 ## GitHub
 
 Dépôt prévu : `https://github.com/printi_el_jaw0013d-rgb/printi.git`
