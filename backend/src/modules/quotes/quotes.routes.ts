@@ -7,6 +7,7 @@ import {
   createQuoteController,
   listAccountQuotesController,
   quoteByReferenceController,
+  quoteFileController,
   rejectQuoteController,
 } from './quotes.controller.js';
 
@@ -19,6 +20,7 @@ export const quotesRouter = Router();
 
 quotesRouter.post('/quotes', optionalAuth, upload.array('files', 5), createQuoteController);
 quotesRouter.get('/quotes/:reference', quoteByReferenceController);
+quotesRouter.get('/quotes/:reference/files/:fileId', quoteFileController);
 quotesRouter.get('/account/quotes', requireAuth, listAccountQuotesController);
 quotesRouter.get('/account/quotes/:reference', requireAuth, accountQuoteController);
 quotesRouter.post('/account/quotes/:reference/accept', requireAuth, acceptQuoteController);

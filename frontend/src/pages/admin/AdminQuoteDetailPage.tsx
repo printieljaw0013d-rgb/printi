@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { Price } from '@/components/common/Price';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import {
   convertAdminQuote,
+  deleteAdminQuote,
   fetchAdminQuote,
   fetchAdminQuoteFile,
   updateAdminQuote,
@@ -17,6 +18,7 @@ const STATUSES = ['new', 'in_review', 'quote_sent', 'accepted', 'rejected', 'con
 export function AdminQuoteDetailPage() {
   const { reference = '' } = useParams();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const quoteQuery = useQuery({
     queryKey: ['admin-quote', reference],
     queryFn: () => fetchAdminQuote(reference),
@@ -78,10 +80,14 @@ export function AdminQuoteDetailPage() {
           </div>
         ) : null}
       </div>
-      {photoUrl ? (
+      {quote.files[0] ? (
         <div className="rounded-[12px] border bg-white p-4">
           <p className="text-navy mb-3 font-medium">{t('custom.photo')}</p>
-          <img src={photoUrl} alt={quote.files[0]?.originalName ?? ''} className="max-h-80 rounded-[12px] object-contain" />
+          {photoUrl ? (
+            <img src={photoUrl} alt={t('custom.photo')} className="max-h-80 rounded-[12px] object-contain" />
+          ) : (
+            <p className="text-muted text-sm">{photoQuery.isLoading ? t('admin.commerce.loading') : t('custom.photoMissing')}</p>
+          )}
         </div>
       ) : null}
       <div className="grid gap-3 rounded-[12px] border bg-white p-4 md:grid-cols-2">
@@ -111,6 +117,23 @@ export function AdminQuoteDetailPage() {
           }}
         >
           {t('admin.services.convert')}
+        </Button>
+        <Button
+          variant="danger"
+          onClick={async () => {
+            if (!window.confirm(t('admin.services.deleteQuoteConfirm'))) {
+              return;
+            }
+            try {
+              await deleteAdminQuote(reference);
+              notify.success(t('admin.catalog.saved'));
+              navigate('/admin/devis');
+            } catch {
+              notify.error(t('admin.catalog.saveError'));
+            }
+          }}
+        >
+          {t('admin.catalog.delete')}
         </Button>
       </div>
     </div>

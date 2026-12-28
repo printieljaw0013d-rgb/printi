@@ -2,12 +2,13 @@ import { ORDER_STATUSES } from '@printi/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { Price } from '@/components/common/Price';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import {
+  deleteAdminOrder,
   downloadAdminOrderPdf,
   fetchAdminOrder,
   updateAdminOrderNotes,
@@ -18,6 +19,7 @@ import { notify } from '@/utils/notify';
 
 export function AdminOrderDetailPage() {
   const { reference = '' } = useParams();
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const locale = i18n.language === 'en' ? 'en' : 'fr';
   const orderQuery = useQuery({
@@ -227,6 +229,23 @@ export function AdminOrderDetailPage() {
           }}
         >
           {t('admin.commerce.return')}
+        </Button>
+        <Button
+          variant="danger"
+          onClick={async () => {
+            if (!window.confirm(t('admin.commerce.deleteOrderConfirm'))) {
+              return;
+            }
+            try {
+              await deleteAdminOrder(order.reference);
+              notify.success(t('admin.catalog.saved'));
+              navigate('/admin/commandes');
+            } catch {
+              notify.error(t('admin.catalog.saveError'));
+            }
+          }}
+        >
+          {t('admin.catalog.delete')}
         </Button>
       </div>
     </div>

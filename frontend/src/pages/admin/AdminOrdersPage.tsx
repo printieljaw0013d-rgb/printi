@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Price } from '@/components/common/Price';
 import { Select } from '@/components/ui/select';
-import { fetchAdminOrder, fetchAdminOrders, updateAdminOrderStatus } from '@/services/admin-commerce.service';
+import { deleteAdminOrder, fetchAdminOrder, fetchAdminOrders, updateAdminOrderStatus } from '@/services/admin-commerce.service';
 import { cn } from '@/utils/cn';
 import { notify } from '@/utils/notify';
 
@@ -163,6 +163,25 @@ export function AdminOrdersPage() {
                 <Link className="text-orange inline-block underline" to={`/admin/commandes/${order.reference}`}>
                   {t('admin.catalog.edit')}
                 </Link>
+                <button
+                  type="button"
+                  className="text-danger block text-sm"
+                  onClick={async () => {
+                    if (!window.confirm(t('admin.commerce.deleteOrderConfirm'))) {
+                      return;
+                    }
+                    try {
+                      await deleteAdminOrder(order.reference);
+                      notify.success(t('admin.catalog.saved'));
+                      setSelected(null);
+                      await ordersQuery.refetch();
+                    } catch {
+                      notify.error(t('admin.catalog.saveError'));
+                    }
+                  }}
+                >
+                  {t('admin.catalog.delete')}
+                </button>
               </div>
             )}
           </aside>

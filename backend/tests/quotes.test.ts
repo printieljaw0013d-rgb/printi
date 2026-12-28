@@ -61,6 +61,29 @@ describe('Devis sur mesure', () => {
     expect(accepted.body.data.status).toBe('accepted');
   });
 
+  it('accepte un nom de fichier avec accents et permet de relire la photo', async () => {
+    const created = await request(app)
+      .post('/api/v1/quotes')
+      .field('firstName', 'Amira')
+      .field('lastName', 'Ben Salah')
+      .field('phone', '20123456')
+      .field('email', 'amira@printi.tn')
+      .field('governorateCode', 'tunis')
+      .field('city', 'Tunis')
+      .field('address', '12 rue de Marseille')
+      .field('description', 'Photo avec un nom accentué.')
+      .attach('files', png, 'Carte NFC personnalisée.png');
+
+    expect(created.status).toBe(201);
+    expect(created.body.data.files[0].originalName).toBe('Carte NFC personnalisée.png');
+
+    const file = await request(app).get(
+      `/api/v1/quotes/${created.body.data.reference}/files/${created.body.data.files[0].id}`,
+    );
+    expect(file.status).toBe(200);
+    expect(file.headers['content-type']).toContain('image/png');
+  });
+
   it('permet de suivre une demande après envoi', async () => {
     const created = await request(app)
       .post('/api/v1/quotes')
@@ -77,5 +100,31 @@ describe('Devis sur mesure', () => {
     const tracked = await request(app).get(`/api/v1/quotes/${created.body.data.reference}`);
     expect(tracked.status).toBe(200);
     expect(tracked.body.data.description).toBe('Je veux le même objet que sur la photo.');
+  });
+
+  it('permet à l’admin de supprimer une demande sur mesure', async () => {
+    const created = await request(app)
+      .post('/api/v1/quotes')
+      .field('firstName', 'Amira')
+      .field('lastName', 'Ben Salah')
+      .field('phone', '20123456')
+      .field('email', 'amira@printi.tn')
+      .field('governorateCode', 'tunis')
+      .field('city', 'Tunis')
+      .field('address', '12 rue de Marseille')
+      .field('description', 'Demande à supprimer.')
+      .attach('files', png, 'reference.png');
+
+    const login = await request(app).post('/api/v1/auth/login').send({
+      email: 'admin@printi.tn',
+      password: 'Admin123!',
+    });
+    const deleted = await request(app)
+      .delete(`/api/v1/admin/quotes/${created.body.data.reference}`)
+      .set('Authorization', `Bearer ${login.body.data.accessToken}`);
+    expect(deleted.status).toBe(200);
+
+    const missing = await request(app).get(`/api/v1/quotes/${created.body.data.reference}`);
+    expect(missing.status).toBe(404);
   });
 });

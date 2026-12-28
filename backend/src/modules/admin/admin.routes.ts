@@ -6,6 +6,7 @@ import { requireAuth, requireRoles, requireStaff } from '../../middlewares/auth.
 import type { AuthenticatedRequest } from '../../middlewares/auth.js';
 import type { Request, Response } from 'express';
 import { AppError } from '../../middlewares/error-handler.js';
+import { safeContentDisposition } from '../quotes/quote-files.js';
 import { getAdminDashboard } from './dashboard.service.js';
 import {
   adminCategorySchema,
@@ -41,6 +42,7 @@ import {
   buildAdminOrderPdf,
   createAdminCoupon,
   deleteAdminCoupon,
+  deleteAdminOrder,
   exportAdminCustomersCsv,
   getAdminCustomer,
   getAdminOrder,
@@ -84,6 +86,7 @@ import {
   saveAdminFaq,
   updateAdminNfcJob,
   updateAdminNfcLink,
+  deleteAdminQuote,
   updateAdminQuote,
   updateAdminReview,
   updateAdminSettings,
@@ -203,6 +206,11 @@ adminRouter.get('/admin/orders/:reference', requireAuth, requireStaff, async (re
   res.status(200).json({ data: await getAdminOrder(String(req.params.reference)) });
 });
 
+adminRouter.delete('/admin/orders/:reference', requireAuth, requireStaff, async (req: Request, res: Response) => {
+  await deleteAdminOrder(String(req.params.reference));
+  res.status(200).json({ data: { deleted: true } });
+});
+
 adminRouter.patch('/admin/orders/:reference/status', requireAuth, requireStaff, async (req: AuthenticatedRequest, res: Response) => {
   const input = parseBody(adminOrderStatusSchema, req.body);
   res.status(200).json({
@@ -282,6 +290,11 @@ adminRouter.get('/admin/quotes/:reference', requireAuth, requireStaff, async (re
   res.status(200).json({ data: await getAdminQuote(String(req.params.reference)) });
 });
 
+adminRouter.delete('/admin/quotes/:reference', requireAuth, requireStaff, async (req: Request, res: Response) => {
+  await deleteAdminQuote(String(req.params.reference));
+  res.status(200).json({ data: { deleted: true } });
+});
+
 adminRouter.patch('/admin/quotes/:reference', requireAuth, requireStaff, async (req: Request, res: Response) => {
   res.status(200).json({
     data: await updateAdminQuote(String(req.params.reference), parseBody(adminQuoteUpdateSchema, req.body)),
@@ -302,7 +315,7 @@ adminRouter.get('/admin/quotes/:reference/pdf', requireAuth, requireStaff, async
 adminRouter.get('/admin/quotes/:reference/files/:fileId', requireAuth, requireStaff, async (req: Request, res: Response) => {
   const file = await getAdminQuoteFile(String(req.params.reference), String(req.params.fileId));
   res.setHeader('Content-Type', file.mimeType);
-  res.setHeader('Content-Disposition', `attachment; filename="${file.name}"`);
+  res.setHeader('Content-Disposition', safeContentDisposition(file.name));
   res.status(200).send(file.buffer);
 });
 

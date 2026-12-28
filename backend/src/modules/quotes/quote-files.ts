@@ -32,6 +32,20 @@ function looksLikeWebp(buffer: Buffer) {
   return buffer.length >= 12 && buffer.subarray(0, 4).toString('utf8') === 'RIFF' && buffer.subarray(8, 12).toString('utf8') === 'WEBP';
 }
 
+export function decodeUploadFilename(name: string) {
+  if ([...name].some((char) => char.charCodeAt(0) > 255)) {
+    return name;
+  }
+  const decoded = Buffer.from(name, 'latin1').toString('utf8');
+  return decoded.includes('\uFFFD') ? name : decoded;
+}
+
+export function safeContentDisposition(name: string) {
+  const repaired = decodeUploadFilename(name);
+  const ascii = repaired.replace(/[^\x20-\x7E]/g, '_').replace(/["\\]/g, '_') || 'photo';
+  return `inline; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(repaired)}`;
+}
+
 export function validateQuoteFiles(files: IncomingQuoteFile[]) {
   if (files.length < 1) {
     throw new AppError(400, 'FILE_REQUIRED', 'Ajoutez une photo de référence.');

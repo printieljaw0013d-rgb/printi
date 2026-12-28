@@ -25,6 +25,10 @@ export async function fetchAdminOrder(reference: string) {
   return response.data.data;
 }
 
+export async function deleteAdminOrder(reference: string) {
+  await api.delete(`/api/v1/admin/orders/${reference}`);
+}
+
 export async function updateAdminOrderStatus(reference: string, status: string, note?: string) {
   const response = await api.patch<{ data: AdminOrderDetail }>(`/api/v1/admin/orders/${reference}/status`, {
     status,

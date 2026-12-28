@@ -24,6 +24,10 @@ export async function fetchAdminQuote(reference: string) {
   return response.data.data;
 }
 
+export async function deleteAdminQuote(reference: string) {
+  await api.delete(`/api/v1/admin/quotes/${reference}`);
+}
+
 export async function updateAdminQuote(reference: string, input: AdminQuoteUpdate) {
   const response = await api.patch<{ data: QuoteRequestDetail }>(`/api/v1/admin/quotes/${reference}`, input);
   return response.data.data;

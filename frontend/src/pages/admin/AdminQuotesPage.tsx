@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { fetchAdminQuotes } from '@/services/admin-services.service';
+import { deleteAdminQuote, fetchAdminQuotes } from '@/services/admin-services.service';
+import { notify } from '@/utils/notify';
 
 export function AdminQuotesPage() {
   const { t } = useTranslation();
@@ -27,6 +28,7 @@ export function AdminQuotesPage() {
               <TableHead>{t('admin.services.note')}</TableHead>
               <TableHead>{t('admin.catalog.status')}</TableHead>
               <TableHead>{t('admin.commerce.date')}</TableHead>
+              <TableHead>{t('admin.catalog.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -40,6 +42,26 @@ export function AdminQuotesPage() {
                 <TableCell>{quote.description}</TableCell>
                 <TableCell>{t(`admin.services.quoteStatus.${quote.status}`)}</TableCell>
                 <TableCell>{new Date(quote.createdAt).toLocaleDateString('fr-TN')}</TableCell>
+                <TableCell>
+                  <button
+                    type="button"
+                    className="text-danger text-sm"
+                    onClick={async () => {
+                      if (!window.confirm(t('admin.services.deleteQuoteConfirm'))) {
+                        return;
+                      }
+                      try {
+                        await deleteAdminQuote(quote.reference);
+                        notify.success(t('admin.catalog.saved'));
+                        await quotesQuery.refetch();
+                      } catch {
+                        notify.error(t('admin.catalog.saveError'));
+                      }
+                    }}
+                  >
+                    {t('admin.catalog.delete')}
+                  </button>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

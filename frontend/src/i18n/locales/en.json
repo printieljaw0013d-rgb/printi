@@ -266,6 +266,7 @@
     "photoHint": "PNG, JPG or WEBP. One photo only.",
     "price": "Custom price",
     "priceHint": "This price is set by Printi_el_Jaw.",
+    "photoMissing": "The reference photo is not available.",
     "step": "Step",
     "steps": {
       "identity": "Personal details",
@@ -442,6 +443,7 @@
       "orderPdf": "Order slip",
       "deliveryPdf": "Delivery note",
       "confirm": "Confirm",
+      "deleteOrderConfirm": "Delete this order?",
       "cancel": "Cancel",
       "return": "Handle return",
       "exportCsv": "Export CSV",
@@ -491,6 +493,7 @@
       "quotePdf": "Quote PDF",
       "convert": "Convert to order",
       "converted": "Order created:",
+      "deleteQuoteConfirm": "Delete this custom request?",
       "nfcJobs": "NFC jobs",
       "nfcLinks": "Dynamic NFC links",
       "createLink": "Create a link",

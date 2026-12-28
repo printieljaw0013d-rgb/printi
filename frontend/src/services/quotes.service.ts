@@ -15,6 +15,11 @@ export async function createQuote(payload: CreateQuoteRequest, files: File[]) {
   return response.data.data;
 }
 
+export function quoteFileUrl(reference: string, fileId: string) {
+  const baseURL = import.meta.env.VITE_API_URL || '';
+  return `${baseURL}/api/v1/quotes/${reference}/files/${fileId}`;
+}
+
 export async function fetchQuote(reference: string) {
   const response = await api.get<{ data: QuoteRequestDetail }>(`/api/v1/quotes/${reference}`);
   return response.data.data;

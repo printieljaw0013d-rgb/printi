@@ -705,6 +705,23 @@ export function getDemoOrder(reference: string) {
   return demoOrders.get(reference) ?? null;
 }
 
+export function deleteDemoOrder(reference: string) {
+  const order = demoOrders.get(reference);
+  if (!order) {
+    return false;
+  }
+  if (!order.stockRestored) {
+    restoreDemoOrderStock(order);
+  }
+  demoOrders.delete(reference);
+  for (const [key, value] of demoOrdersByKey) {
+    if (value === reference) {
+      demoOrdersByKey.delete(key);
+    }
+  }
+  return true;
+}
+
 export function restoreDemoOrderStock(order: DemoOrderRecord) {
   if (order.stockRestored) {
     return order;

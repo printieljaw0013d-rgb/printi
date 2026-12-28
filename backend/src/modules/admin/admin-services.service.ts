@@ -24,10 +24,12 @@ import { listAllDemoReviews, updateDemoReviewStatus } from '../account/account.s
 import { listDemoUsers, updateDemoUserRoles } from '../auth/demo-auth.js';
 import { createDemoOrderFromQuote, getShippingZones } from '../commerce/commerce.service.js';
 import {
+  deleteDemoQuote,
   getDemoQuoteRecord,
   listDemoQuoteRecords,
   toDemoQuoteDetail,
 } from '../quotes/quotes.service.js';
+import { decodeUploadFilename } from '../quotes/quote-files.js';
 import { buildSimplePdf } from './admin-pdf.js';
 import {
   getDemoSettings,
@@ -143,7 +145,7 @@ export async function getAdminQuote(reference: string): Promise<QuoteRequestDeta
     desiredDate: data.desired_date,
     files: (data.quote_files ?? []).map((file: { id: string; original_name: string; mime_type: string; size_bytes: number }) => ({
       id: file.id,
-      originalName: file.original_name,
+      originalName: decodeUploadFilename(file.original_name),
       mimeType: file.mime_type,
       sizeBytes: file.size_bytes,
     })),
@@ -196,6 +198,28 @@ export async function updateAdminQuote(reference: string, input: AdminQuoteUpdat
     }
   }
   return getAdminQuote(reference);
+}
+
+export async function deleteAdminQuote(reference: string) {
+  if (!isSupabaseConfigured()) {
+    if (!deleteDemoQuote(reference)) {
+      throw new AppError(404, 'QUOTE_NOT_FOUND', 'Demande de devis introuvable.');
+    }
+    return;
+  }
+
+  const client = requireService();
+  const { data: files } = await client.from('quote_files').select('storage_path').eq('quote_request_id', reference);
+  const storagePaths = (files ?? [])
+    .map((file) => file.storage_path)
+    .filter((storagePath) => storagePath && !storagePath.includes('\\') && !storagePath.startsWith('/'));
+  if (storagePaths.length) {
+    await client.storage.from('quote-files').remove(storagePaths);
+  }
+  const { error } = await client.from('quote_requests').delete().eq('id', reference);
+  if (error) {
+    throw new AppError(500, 'QUOTE_DELETE_FAILED', 'Impossible de supprimer la demande.');
+  }
 }
 
 export async function convertAdminQuote(reference: string) {
@@ -289,7 +313,7 @@ export async function getAdminQuoteFile(reference: string, fileId: string) {
     if (!file) {
       throw new AppError(404, 'FILE_NOT_FOUND', 'Fichier introuvable.');
     }
-    return { buffer: readFileSync(file.storagePath), mimeType: file.mimeType, name: file.originalName };
+    return { buffer: readFileSync(file.storagePath), mimeType: file.mimeType, name: decodeUploadFilename(file.originalName) };
   }
 
   const client = requireService();
@@ -303,7 +327,7 @@ export async function getAdminQuoteFile(reference: string, fileId: string) {
     throw new AppError(404, 'FILE_NOT_FOUND', 'Fichier introuvable.');
   }
   if (existsSync(data.storage_path)) {
-    return { buffer: readFileSync(data.storage_path), mimeType: data.mime_type, name: data.original_name };
+    return { buffer: readFileSync(data.storage_path), mimeType: data.mime_type, name: decodeUploadFilename(data.original_name) };
   }
   const downloaded = await client.storage.from('quote-files').download(data.storage_path);
   if (downloaded.error || !downloaded.data) {
@@ -312,7 +336,7 @@ export async function getAdminQuoteFile(reference: string, fileId: string) {
   return {
     buffer: Buffer.from(await downloaded.data.arrayBuffer()),
     mimeType: data.mime_type,
-    name: data.original_name,
+    name: decodeUploadFilename(data.original_name),
   };
 }
 

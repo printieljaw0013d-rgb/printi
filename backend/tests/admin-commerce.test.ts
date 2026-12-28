@@ -87,6 +87,11 @@ describe('Administration commerciale', () => {
       .send({ feeMillimes: 7500, freeShippingThresholdMillimes: 150000, estimatedDays: 1 });
     expect(shipping.status).toBe(200);
     expect(shipping.body.data.feeMillimes).toBe(7500);
+
+    const deletedOrder = await request(app).delete('/api/v1/admin/orders/PJ-2026-A002').set(auth);
+    expect(deletedOrder.status).toBe(200);
+    const missing = await request(app).get('/api/v1/admin/orders/PJ-2026-A002').set(auth);
+    expect(missing.status).toBe(404);
   });
 
   it('accepte une photo de référence client', async () => {

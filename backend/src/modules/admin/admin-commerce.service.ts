@@ -14,6 +14,7 @@ import { formatPriceFromMillimes } from '@printi/shared';
 import { AppError } from '../../middlewares/error-handler.js';
 import { createServiceClient, isSupabaseConfigured } from '../../config/supabase.js';
 import {
+  deleteDemoOrder,
   getDemoOrder,
   listAllDemoOrders,
   restoreDemoOrderStock,
@@ -274,6 +275,28 @@ export async function updateAdminOrderStatus(reference: string, status: OrderSta
     await restoreSupabaseStock(reference);
   }
   return getAdminOrder(reference);
+}
+
+export async function deleteAdminOrder(reference: string) {
+  if (!isSupabaseConfigured()) {
+    if (!deleteDemoOrder(reference)) {
+      throw new AppError(404, 'ORDER_NOT_FOUND', 'Commande introuvable.');
+    }
+    return;
+  }
+
+  const client = createServiceClient();
+  if (!client) {
+    throw new AppError(503, 'ORDER_UNAVAILABLE', 'Les commandes sont indisponibles.');
+  }
+  const current = await getAdminOrder(reference);
+  if (!current.stockRestored) {
+    await restoreSupabaseStock(reference);
+  }
+  const { error } = await client.from('orders').delete().eq('reference', reference);
+  if (error) {
+    throw new AppError(500, 'ORDER_DELETE_FAILED', 'Impossible de supprimer la commande.');
+  }
 }
 
 export async function updateAdminOrderPayment(reference: string, paymentStatus: PaymentStatus) {

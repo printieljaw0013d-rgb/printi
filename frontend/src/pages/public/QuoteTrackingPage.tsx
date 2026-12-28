@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import { Price } from '@/components/common/Price';
 import { Button } from '@/components/ui/button';
-import { fetchQuote } from '@/services/quotes.service';
+import { fetchQuote, quoteFileUrl } from '@/services/quotes.service';
 
 export function QuoteTrackingPage() {
   const { reference } = useParams();
@@ -35,7 +35,13 @@ export function QuoteTrackingPage() {
           {quote.firstName} {quote.lastName}
         </p>
         <p className="text-muted text-sm">{quote.description}</p>
-        {quote.files[0] ? <p className="text-sm">{quote.files[0].originalName}</p> : null}
+        {quote.files[0] ? (
+          <img
+            src={quoteFileUrl(quote.reference, quote.files[0].id)}
+            alt={t('custom.photo')}
+            className="max-h-72 rounded-[12px] object-contain"
+          />
+        ) : null}
         {quote.offer?.priceMillimes != null ? <Price millimes={quote.offer.priceMillimes} /> : null}
         {quote.offer?.adminComment ? <p className="text-sm">{quote.offer.adminComment}</p> : null}
       </div>

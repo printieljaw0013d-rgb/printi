@@ -4,7 +4,7 @@ import { normalizeTunisianPhone } from '@printi/shared';
 import { AppError } from '../../middlewares/error-handler.js';
 import { createServiceClient, isSupabaseConfigured } from '../../config/supabase.js';
 import { getShippingZones } from '../commerce/commerce.service.js';
-import { storeQuoteFile, validateQuoteFiles, type IncomingQuoteFile } from './quote-files.js';
+import { decodeUploadFilename, storeQuoteFile, validateQuoteFiles, type IncomingQuoteFile } from './quote-files.js';
 
 interface DemoQuote extends QuoteRequestDetail {
   userId: string | null;
@@ -275,7 +275,7 @@ async function loadSupabaseQuote(reference: string, userId?: string): Promise<Qu
     desiredDate: data.desired_date,
     files: (data.quote_files ?? []).map((file: { id: string; original_name: string; mime_type: string; size_bytes: number }) => ({
       id: file.id,
-      originalName: file.original_name,
+      originalName: decodeUploadFilename(file.original_name),
       mimeType: file.mime_type,
       sizeBytes: file.size_bytes,
     })),
@@ -373,6 +373,10 @@ export async function respondToQuote(userId: string, reference: string, accept: 
   }
   await client.from('quote_requests').update({ status: accept ? 'accepted' : 'rejected' }).eq('id', reference).eq('user_id', userId);
   return loadSupabaseQuote(reference, userId);
+}
+
+export function deleteDemoQuote(reference: string) {
+  return demoQuotes.delete(reference);
 }
 
 export function getDemoQuoteRecord(reference: string) {

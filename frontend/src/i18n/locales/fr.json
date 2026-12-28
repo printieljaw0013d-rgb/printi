@@ -266,6 +266,7 @@
     "photoHint": "PNG, JPG ou WEBP. Une seule photo.",
     "price": "Prix sur mesure",
     "priceHint": "Ce prix est fixé par Printi_el_Jaw.",
+    "photoMissing": "La photo de référence n'est pas disponible.",
     "step": "Étape",
     "steps": {
       "identity": "Informations personnelles",
@@ -442,6 +443,7 @@
       "orderPdf": "Bon de commande",
       "deliveryPdf": "Bon de livraison",
       "confirm": "Confirmer",
+      "deleteOrderConfirm": "Supprimer cette commande ?",
       "cancel": "Annuler",
       "return": "Gérer le retour",
       "exportCsv": "Export CSV",
@@ -491,6 +493,7 @@
       "quotePdf": "PDF du devis",
       "convert": "Convertir en commande",
       "converted": "Commande créée :",
+      "deleteQuoteConfirm": "Supprimer cette demande sur mesure ?",
       "nfcJobs": "Travaux NFC",
       "nfcLinks": "Liens NFC dynamiques",
       "createLink": "Créer un lien",
