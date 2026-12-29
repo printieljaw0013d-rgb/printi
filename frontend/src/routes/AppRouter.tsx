@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthBootstrap } from '@/components/auth/AuthBootstrap';
+import { ScrollToTop } from '@/components/common/ScrollToTop';
 import { RequireAuth, RequireStaff } from '@/components/auth/RequireAuth';
 import { AccountLayout } from '@/layouts/AccountLayout';
 import { AdminLayout } from '@/layouts/AdminLayout';
@@ -46,6 +47,7 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <AuthBootstrap />
+      <ScrollToTop />
       <Routes>
         <Route path="/etat" element={<BootstrapPage />} />
         <Route path="/design-system" element={<DesignSystemPage />} />
