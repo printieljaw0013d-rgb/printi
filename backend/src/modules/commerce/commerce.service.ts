@@ -520,13 +520,17 @@ async function persistSupabaseOrder(
     const customizations = Object.entries(item.customizations ?? {}).filter(([, value]) => value);
     if (customizations.length) {
       await client.from('order_item_customizations').insert(
-        customizations.map(([fieldKey, value]) => ({
-          order_item_id: orderItem.id,
-          field_key: fieldKey,
-          field_label_fr: fieldKey,
-          field_label_en: fieldKey,
-          value_text: value,
-        })),
+        customizations.map(([fieldKey, value]) => {
+          const isFile = value.startsWith('/uploads/') || /^https?:\/\//.test(value);
+          return {
+            order_item_id: orderItem.id,
+            field_key: fieldKey,
+            field_label_fr: fieldKey,
+            field_label_en: fieldKey,
+            value_text: isFile ? null : value,
+            file_path: isFile ? value : null,
+          };
+        }),
       );
     }
 
@@ -693,7 +697,7 @@ function collectOrderFiles(items: QuotedCartLine[]): DemoOrderFile[] {
   const files: DemoOrderFile[] = [];
   for (const item of items) {
     for (const value of Object.values(item.customizations ?? {})) {
-      if (value.startsWith('/uploads/customizations/')) {
+      if (value.startsWith('/uploads/customizations/') || /^https?:\/\//.test(value)) {
         files.push({ name: value.split('/').pop() ?? value, url: value });
       }
     }

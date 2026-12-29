@@ -25,7 +25,7 @@ Réponse `200` :
 }
 ```
 
-`database` vaut `unconfigured` tant que les clés Supabase ne sont pas renseignées, puis `ok` ou `error`. En production, le ping GitHub toutes les 10 minutes appelle cette route pour garder Render éveillé et générer une vraie requête Supabase.
+`database` vaut `unconfigured` tant que les clés Supabase ne sont pas renseignées, puis `ok` ou `error`. En production, le ping GitHub toutes les 10 minutes appelle cette route sur le site Netlify pour générer une vraie requête Supabase.
 
 ### `GET /api/v1/health`
 

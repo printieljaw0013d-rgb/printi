@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
+import { MAX_UPLOAD_BYTES } from '../../config/uploads.js';
 import { optionalAuth, requireAuth } from '../../middlewares/auth.js';
 import {
   acceptQuoteController,
@@ -13,7 +14,7 @@ import {
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 50 * 1024 * 1024, files: 5 },
+  limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 },
 });
 
 export const quotesRouter = Router();

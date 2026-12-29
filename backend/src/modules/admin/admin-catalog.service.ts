@@ -44,9 +44,11 @@ function asArray<T>(value: T | T[] | null | undefined): T[] {
 async function uploadRemoteImage(bucket: string, prefix: string, file: IncomingCatalogImage) {
   const client = requireClient();
   const extension = file.originalname.split('.').pop()?.toLowerCase() ?? 'jpg';
-  const path = `${prefix}/${Date.now()}.${extension === 'jpeg' ? 'jpg' : extension}`;
+  const normalized = extension === 'jpeg' ? 'jpg' : extension;
+  const path = `${prefix}/${Date.now()}.${normalized}`;
+  const contentType = normalized === 'png' ? 'image/png' : normalized === 'webp' ? 'image/webp' : 'image/jpeg';
   const { error } = await client.storage.from(bucket).upload(path, file.buffer, {
-    contentType: file.mimetype,
+    contentType,
     upsert: false,
   });
   if (error) {

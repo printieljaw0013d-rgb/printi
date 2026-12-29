@@ -147,7 +147,7 @@ describe('supabase schema', () => {
 
     expect(Number(zones.rows[0]?.count)).toBe(24);
     expect(Number(products.rows[0]?.count)).toBeGreaterThanOrEqual(12);
-    expect(Number(buckets.rows[0]?.count)).toBe(8);
+    expect(Number(buckets.rows[0]?.count)).toBe(9);
     expect(featured.rows).toEqual([
       { slug: 'carte-nfc-personnalisee', price_millimes: 35000 },
       { slug: 'lampe-lune-3d', price_millimes: 25000 },

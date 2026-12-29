@@ -110,13 +110,17 @@ export function AdminOrderDetailPage() {
         <section className="rounded-[12px] border bg-white p-4">
           <h2 className="text-navy mb-3 font-semibold">{t('admin.commerce.files')}</h2>
           <ul className="space-y-2">
-            {order.files.map((file) => (
-              <li key={file.url}>
-                <a className="text-orange" href={file.url} target="_blank" rel="noreferrer">
-                  {file.name}
-                </a>
-              </li>
-            ))}
+            {order.files.map((file) => {
+              const href = file.url.startsWith('http') ? file.url : `${import.meta.env.VITE_API_URL || ''}${file.url}`;
+              return (
+                <li key={file.url} className="space-y-2">
+                  <a className="text-orange" href={href} target="_blank" rel="noreferrer">
+                    {file.name}
+                  </a>
+                  <img src={href} alt={file.name} className="max-h-64 rounded-[12px] object-contain" />
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

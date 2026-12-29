@@ -203,7 +203,7 @@ export async function createQuoteRequest(
     const extension = file.originalname.split('.').pop()?.toLowerCase() ?? 'jpg';
     const storagePath = `${data.id}/${Date.now()}-${file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
     const { error: uploadError } = await client.storage.from('quote-files').upload(storagePath, file.buffer, {
-      contentType: file.mimetype || `image/${extension === 'jpg' ? 'jpeg' : extension}`,
+      contentType: extension === 'png' ? 'image/png' : extension === 'webp' ? 'image/webp' : 'image/jpeg',
       upsert: false,
     });
     if (uploadError) {

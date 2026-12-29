@@ -2,10 +2,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AppError } from '../../middlewares/error-handler.js';
+import { MAX_UPLOAD_BYTES } from '../../config/uploads.js';
 
 export const catalogUploadRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../uploads');
 const catalogFolder = path.join(catalogUploadRoot, 'catalog');
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILE_BYTES = MAX_UPLOAD_BYTES;
 
 export interface IncomingCatalogImage {
   originalname: string;
@@ -36,7 +37,7 @@ export function validateCatalogImage(file: IncomingCatalogImage) {
     throw new AppError(400, 'FILE_TYPE_INVALID', 'Formats acceptés : PNG, JPG, WEBP.');
   }
   if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
-    throw new AppError(400, 'FILE_TOO_LARGE', 'Chaque image doit faire au maximum 5 Mo.');
+    throw new AppError(400, 'FILE_TOO_LARGE', 'Chaque image doit faire au maximum 4 Mo.');
   }
 
   const valid =

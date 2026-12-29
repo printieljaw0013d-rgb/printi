@@ -6,6 +6,7 @@ import { requireAuth, requireRoles, requireStaff } from '../../middlewares/auth.
 import type { AuthenticatedRequest } from '../../middlewares/auth.js';
 import type { Request, Response } from 'express';
 import { AppError } from '../../middlewares/error-handler.js';
+import { MAX_UPLOAD_BYTES } from '../../config/uploads.js';
 import { safeContentDisposition } from '../quotes/quote-files.js';
 import { getAdminDashboard } from './dashboard.service.js';
 import {
@@ -96,7 +97,7 @@ import {
 const RANGES: DashboardRange[] = ['today', '7d', '30d', 'year', 'custom'];
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 },
 });
 
 export const adminRouter = Router();

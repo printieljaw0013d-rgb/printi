@@ -107,9 +107,13 @@ function supabaseToDetail(row: Awaited<ReturnType<typeof loadSupabaseOrders>>[nu
   const payments = Array.isArray(row.payments) ? row.payments : [];
   const files = items.flatMap((item) => {
     const customizations = Array.isArray(item.order_item_customizations) ? item.order_item_customizations : [];
-    return customizations
-      .filter((field) => field.file_path)
-      .map((field) => ({ name: field.field_key, url: field.file_path as string }));
+    return customizations.flatMap((field) => {
+      const url = field.file_path || field.value_text || '';
+      if (!url.startsWith('/uploads/') && !/^https?:\/\//.test(url)) {
+        return [];
+      }
+      return [{ name: field.field_key, url }];
+    });
   });
 
   return {

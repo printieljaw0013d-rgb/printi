@@ -5,7 +5,7 @@ const cartItemSchema = z.object({
   slug: z.string().trim().min(1).max(80),
   quantity: z.coerce.number().int().min(1).max(99),
   colorSlug: z.string().trim().max(40).optional(),
-  customizations: z.record(z.string(), z.string().max(500)).optional(),
+  customizations: z.record(z.string(), z.string().max(800)).optional(),
 });
 
 export const cartQuoteSchema = z.object({
