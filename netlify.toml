@@ -5,6 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  NPM_FLAGS = "--include=dev"
   VITE_APP_NAME = "Printi_el_Jaw"
   VITE_DEFAULT_LOCALE = "fr"
 
