@@ -128,7 +128,7 @@ function supabaseToDetail(row: Awaited<ReturnType<typeof loadSupabaseOrders>>[nu
       phone: row.customer_phone,
       email: row.customer_email ?? undefined,
       governorateCode: row.shipping_governorate_code,
-      city: row.shipping_city,
+      city: row.shipping_city ?? undefined,
       address: row.shipping_address,
       postalCode: row.shipping_postal_code ?? undefined,
       note: row.delivery_instructions ?? undefined,
@@ -351,7 +351,7 @@ export async function buildAdminOrderPdf(reference: string, kind: 'order' | 'del
   const lines = [
     `Client : ${order.customer.firstName} ${order.customer.lastName}`,
     `Telephone : ${order.customer.phone}`,
-    `Adresse : ${order.customer.address}, ${order.customer.city}`,
+    `Adresse : ${order.customer.address}${order.customer.city ? `, ${order.customer.city}` : ''}`,
     `Gouvernorat : ${order.customer.governorateCode}`,
     `Statut : ${order.status} / ${order.paymentStatus}`,
     '',
@@ -419,7 +419,7 @@ export async function getAdminCustomer(id: string): Promise<AdminCustomerDetail>
   const addresses = [
     ...new Map(
       details.map((order) => [
-        `${order.customer.governorateCode}-${order.customer.city}-${order.customer.address}`,
+        `${order.customer.governorateCode}-${order.customer.city ?? ''}-${order.customer.address}`,
         {
           governorateCode: order.customer.governorateCode,
           city: order.customer.city,

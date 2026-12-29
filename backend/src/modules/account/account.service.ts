@@ -327,7 +327,7 @@ export async function getCustomerOrder(userId: string, reference: string): Promi
       phone: data.customer_phone,
       email: data.customer_email ?? undefined,
       governorateCode: data.shipping_governorate_code,
-      city: data.shipping_city,
+      city: data.shipping_city ?? undefined,
       address: data.shipping_address,
       postalCode: data.shipping_postal_code ?? undefined,
       note: data.delivery_instructions ?? undefined,

@@ -40,8 +40,9 @@ export function AdminCustomerDetailPage() {
       <section className="rounded-[12px] border bg-white p-4">
         <h2 className="text-navy mb-3 font-semibold">{t('admin.commerce.address')}</h2>
         {customer.addresses.map((address) => (
-          <p key={`${address.address}-${address.city}`}>
-            {address.address}, {address.city} · {address.governorateCode}
+          <p key={`${address.address}-${address.city ?? ''}`}>
+            {address.address}
+            {address.city ? `, ${address.city}` : ''} · {address.governorateCode}
           </p>
         ))}
       </section>

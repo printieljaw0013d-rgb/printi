@@ -30,7 +30,7 @@ export const placeOrderSchema = z.object({
     }),
     email: z.string().trim().email().max(120).optional().or(z.literal('')),
     governorateCode: z.string().trim().min(1).max(40),
-    city: z.string().trim().min(1).max(80),
+    city: z.string().trim().min(1).max(80).optional(),
     address: z.string().trim().min(5).max(200),
     postalCode: z.string().trim().max(12).optional(),
     note: z.string().trim().max(400).optional(),

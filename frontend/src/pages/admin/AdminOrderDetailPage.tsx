@@ -63,7 +63,8 @@ export function AdminOrderDetailPage() {
           <h2 className="text-navy font-semibold">{t('admin.commerce.address')}</h2>
           <p>{order.customer.address}</p>
           <p>
-            {order.customer.city} · {order.customer.governorateCode}
+            {order.customer.city ? `${order.customer.city} · ` : ''}
+            {order.customer.governorateCode}
           </p>
           {order.customer.note ? <p>{order.customer.note}</p> : null}
         </div>

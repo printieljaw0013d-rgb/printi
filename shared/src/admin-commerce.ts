@@ -68,7 +68,7 @@ export interface AdminOrderDetail {
     phone: string;
     email?: string | undefined;
     governorateCode: string;
-    city: string;
+    city?: string | undefined;
     address: string;
     postalCode?: string | undefined;
     note?: string | undefined;
@@ -99,7 +99,7 @@ export interface AdminCustomerListItem {
 export interface AdminCustomerDetail extends AdminCustomerListItem {
   addresses: Array<{
     governorateCode: string;
-    city: string;
+    city?: string | undefined;
     address: string;
   }>;
   orders: AdminOrderListItem[];

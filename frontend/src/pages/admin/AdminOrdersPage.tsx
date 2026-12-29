@@ -133,7 +133,8 @@ export function AdminOrdersPage() {
                 <div>
                   <p>{order.customer.address}</p>
                   <p>
-                    {order.customer.city} · {order.customer.governorateCode}
+                    {order.customer.city ? `${order.customer.city} · ` : ''}
+                    {order.customer.governorateCode}
                   </p>
                 </div>
                 <div className="space-y-2">

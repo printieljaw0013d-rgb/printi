@@ -36,7 +36,6 @@ describe('Panier et commandes', () => {
         lastName: 'Ben Salah',
         phone: '20123456',
         governorateCode: 'sfax',
-        city: 'Sfax',
         address: 'Rue de la République',
         note: 'Appeler avant livraison',
       },
@@ -46,6 +45,7 @@ describe('Panier et commandes', () => {
     expect(created.status).toBe(201);
     expect(created.body.data.paymentMethod).toBe('cash_on_delivery');
     expect(created.body.data.customer.phone).toBe('+21620123456');
+    expect(created.body.data.customer.city).toBeUndefined();
     expect(created.body.data.reference).toMatch(/^PJ-2026-/);
 
     const again = await request(app).post('/api/v1/orders').send(payload);

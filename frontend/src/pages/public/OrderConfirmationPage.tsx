@@ -45,7 +45,8 @@ export function OrderConfirmationPage() {
         </p>
         <p className="text-muted text-sm">{order.customer.phone}</p>
         <p className="text-muted text-sm">
-          {order.customer.address}, {order.customer.city}
+          {order.customer.address}
+          {order.customer.city ? `, ${order.customer.city}` : ''}
         </p>
         {order.customer.note ? <p className="text-muted text-sm">{order.customer.note}</p> : null}
         {order.items.map((item) => (

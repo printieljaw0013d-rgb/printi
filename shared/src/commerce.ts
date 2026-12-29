@@ -48,7 +48,7 @@ export interface CheckoutCustomer {
   phone: string;
   email?: string | undefined;
   governorateCode: string;
-  city: string;
+  city?: string | undefined;
   address: string;
   postalCode?: string | undefined;
   note?: string | undefined;

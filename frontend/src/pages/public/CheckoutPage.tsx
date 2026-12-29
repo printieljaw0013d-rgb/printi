@@ -22,11 +22,8 @@ const checkoutSchema = z.object({
   firstName: z.string().trim().min(1),
   lastName: z.string().trim().min(1),
   phone: z.string().trim().refine((value) => isValidTunisianPhone(value)),
-  email: z.string().trim().email().optional().or(z.literal('')),
   governorateCode: z.string().min(1),
-  city: z.string().trim().min(1),
   address: z.string().trim().min(5),
-  postalCode: z.string().optional(),
   note: z.string().optional(),
 });
 
@@ -46,15 +43,13 @@ export function CheckoutPage() {
       firstName: user?.firstName ?? '',
       lastName: user?.lastName ?? '',
       phone: user?.phone?.replace('+216', '') ?? '',
-      email: user?.email ?? '',
       governorateCode: 'tunis',
-      city: '',
       address: '',
-      postalCode: '',
       note: '',
     },
   });
   const governorateCode = useWatch({ control: form.control, name: 'governorateCode' });
+  const selectedZone = (zonesQuery.data ?? []).find((zone) => zone.code === governorateCode);
   const quoteQuery = useQuery({
     queryKey: ['checkout-quote', items, governorateCode],
     queryFn: () =>
@@ -103,9 +98,6 @@ export function CheckoutPage() {
             <FormField id="phone" label={t('checkout.phone')} hint={t('auth.phoneHint')}>
               <Input id="phone" {...form.register('phone')} />
             </FormField>
-            <FormField id="email" label={t('checkout.email')}>
-              <Input id="email" type="email" {...form.register('email')} />
-            </FormField>
             <FormField id="governorateCode" label={t('checkout.governorate')}>
               <Select id="governorateCode" {...form.register('governorateCode')}>
                 {(zonesQuery.data ?? []).map((zone) => (
@@ -115,14 +107,8 @@ export function CheckoutPage() {
                 ))}
               </Select>
             </FormField>
-            <FormField id="city" label={t('checkout.city')}>
-              <Input id="city" {...form.register('city')} />
-            </FormField>
             <FormField id="address" label={t('checkout.address')}>
               <Input id="address" {...form.register('address')} />
-            </FormField>
-            <FormField id="postalCode" label={t('checkout.postalCode')}>
-              <Input id="postalCode" {...form.register('postalCode')} />
             </FormField>
             <FormField id="note" label={t('checkout.note')}>
               <Textarea id="note" {...form.register('note')} />
@@ -137,7 +123,8 @@ export function CheckoutPage() {
             </p>
             <p className="text-muted text-sm">{form.getValues('phone')}</p>
             <p className="text-muted text-sm">
-              {form.getValues('address')}, {form.getValues('city')}
+              {form.getValues('address')}
+              {selectedZone ? `, ${locale === 'en' ? selectedZone.nameEn : selectedZone.nameFr}` : ''}
             </p>
             {form.getValues('note') ? <p className="text-muted text-sm">{form.getValues('note')}</p> : null}
             <p className="text-sm">{t('checkout.cod')}</p>
@@ -157,11 +144,8 @@ export function CheckoutPage() {
                         firstName: current.firstName,
                         lastName: current.lastName,
                         phone: current.phone,
-                        email: current.email || undefined,
                         governorateCode: current.governorateCode,
-                        city: current.city,
                         address: current.address,
-                        postalCode: current.postalCode || undefined,
                         note: current.note || undefined,
                       },
                     });

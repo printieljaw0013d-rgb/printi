@@ -138,6 +138,11 @@ describe('supabase schema', () => {
     const buckets = await db.query<{ count: string }>(
       'SELECT count(*)::text AS count FROM storage.buckets',
     );
+    const shippingCity = await db.query<{ is_nullable: string }>(
+      `SELECT is_nullable
+       FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'shipping_city'`,
+    );
     const featured = await db.query<{ slug: string; price_millimes: number }>(
       `SELECT slug, price_millimes FROM public.products WHERE slug IN (
         'lampe-lune-3d', 'carte-nfc-personnalisee', 'porte-cles-nfc',
@@ -148,6 +153,7 @@ describe('supabase schema', () => {
     expect(Number(zones.rows[0]?.count)).toBe(24);
     expect(Number(products.rows[0]?.count)).toBeGreaterThanOrEqual(12);
     expect(Number(buckets.rows[0]?.count)).toBe(9);
+    expect(shippingCity.rows[0]?.is_nullable).toBe('YES');
     expect(featured.rows).toEqual([
       { slug: 'carte-nfc-personnalisee', price_millimes: 35000 },
       { slug: 'lampe-lune-3d', price_millimes: 25000 },

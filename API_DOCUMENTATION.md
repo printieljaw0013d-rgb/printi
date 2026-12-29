@@ -156,7 +156,7 @@ Panier du compte connecté. La fusion combine le panier invité et le panier du 
 
 ### `POST /api/v1/orders`
 
-Crée une commande en paiement à la livraison. Le client peut commander avec ou sans compte. Corps : `idempotencyKey`, `items`, `customer` (`firstName`, `lastName`, `phone`, `email`, `governorateCode`, `city`, `address`, `postalCode`, `note`).
+Crée une commande en paiement à la livraison. Le client peut commander avec ou sans compte. Corps : `idempotencyKey`, `items`, `customer` (`firstName`, `lastName`, `phone`, `governorateCode`, `address` ; `email`, `city`, `postalCode` et `note` sont facultatifs).
 
 ### `GET /api/v1/orders/:reference`
 
