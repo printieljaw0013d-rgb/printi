@@ -6,6 +6,7 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--include=dev"
+  SECRETS_SCAN_OMIT_KEYS = "NODE_ENV,FRONTEND_URL,CORS_ORIGINS"
   VITE_APP_NAME = "Printi_el_Jaw"
   VITE_DEFAULT_LOCALE = "fr"
 
